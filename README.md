@@ -1,5 +1,8 @@
 # SlicerAlbula
 
+> **This is version 1 of Albula**, kept as it was in November 2026. Its code is the branch [`albula`](https://github.com/rkikinis/SlicerLive/tree/albula) of rkikinis/SlicerLive.
+> **Version 2, the current one, is over there:** the [main page](https://github.com/rkikinis/SlicerAlbula) of this repository, and its code, the branch [`albula-v2`](https://github.com/rkikinis/SlicerLive/tree/albula-v2) of rkikinis/SlicerLive.
+
 ⚠️ **EXPERIMENTAL & AI-ASSISTED** — This is an early-stage research project deliberately written with AI-assisted coding. Expect rapid change, incomplete features, and rough edges. Use at your own risk in production.
 
 > ## This software is not intended for clinical use.
