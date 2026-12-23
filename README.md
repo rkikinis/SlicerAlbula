@@ -1,5 +1,8 @@
 # SlicerAlbula
 
+> **This is version 2 of Albula**, rebuilt around a smaller core. Its code is the branch [`albula-v2`](https://github.com/rkikinis/SlicerLive/tree/albula-v2) of rkikinis/SlicerLive.
+> **Version 1 is over there:** this repository's branch [`v1`](https://github.com/rkikinis/SlicerAlbula/tree/v1), and its code, the branch [`albula`](https://github.com/rkikinis/SlicerLive/tree/albula) of rkikinis/SlicerLive.
+
 ⚠️ **EXPERIMENTAL & AI-ASSISTED**: an early-stage research project deliberately written with AI-assisted coding. Expect rapid change, incomplete features and rough edges.
 
 > ## This software is not intended for clinical use.
@@ -27,9 +30,9 @@ Steve Pieper and [haversack](https://github.com/mhalle/haversack#readme) by Mich
 - **Time series.** A gated cardiac CT plays as a beating heart.
 - **Scenes.** A case comes back as it was on the screen, and can be packaged for another computer.
 
-An earlier Albula had more: a segment editor, markups, transforms, a crop box, the comparison of two studies, sample data to
-download, and [diffusion MRI](https://github.com/rkikinis/albula-diffusion). These are being moved to the new, smaller core one by one.
-The earlier one is kept: branch `v1` here, and branch [`albula`](https://github.com/rkikinis/SlicerLive/tree/albula) of rkikinis/SlicerLive.
+Version 1 had more: a segment editor, markups, transforms, a crop box, the comparison of two studies, sample data to
+download, and [diffusion MRI](https://github.com/rkikinis/albula-diffusion). These are being moved to
+version 2 one by one.
 
 ## Build and start it
 
