@@ -17,7 +17,7 @@ systems, units, voxel ordering, and DICOM round trips are exactly where it will 
 ways that look right. If you can show a wrong number, please do. Those get fixed first.
 
 **A bug report.** If I cannot reproduce it, I cannot analyze it. So: what you did, what you
-expected, and what happened. Include the build stamp from the corner of the module column — it
+expected, and what happened. Include the build stamp from the bottom right corner of the window — it
 tells me which version you have, and I have lost days to that question. Include the data if it
 is public, for instance as a series UID from the
 [IDC](https://portal.imaging.datacommons.cancer.gov). **Do not attach patient data.**

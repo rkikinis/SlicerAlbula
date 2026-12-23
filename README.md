@@ -1,87 +1,63 @@
 # SlicerAlbula
 
-⚠️ **EXPERIMENTAL & AI-ASSISTED** — This is an early-stage research project deliberately written with AI-assisted coding. Expect rapid change, incomplete features, and rough edges. Use at your own risk in production.
+⚠️ **EXPERIMENTAL & AI-ASSISTED**: an early-stage research project deliberately written with AI-assisted coding. Expect rapid change, incomplete features and rough edges.
 
 > ## This software is not intended for clinical use.
 > ## SlicerAlbula is NOT an FDA cleared or approved medical device.
-
-<p align="center">
-  <a href="Contents/docs/images/albula-whole-body-ct.png"><img src="Contents/docs/images/albula-whole-body-ct.png" width="49%" alt="SlicerAlbula: 111 structures from TotalSegmentator on a whole-body CT, with the structure tree and three slice views"></a>
-  <a href="Contents/docs/images/albula-brain-mr.png"><img src="Contents/docs/images/albula-brain-mr.png" width="49%" alt="SlicerAlbula: 95 brain structures from FastSurfer on a T1 MR, the left hemisphere's cortex opened in the tree"></a>
-</p>
-<p align="center"><sub>Left: TotalSegmentator on a whole-body CT (CPTAC case C3N-01524, from the Imaging Data Commons), 111 structures with the lung and liver vessels. Right: FastSurfer on a T1 MR (OpenNeuro ds000113), 95 structures. Both through haversack; the trees are the Segmentations module.</sub></p>
 
 ## What this is
 
 SlicerAlbula is my sandbox. I want to experiment on how to improve the user experience. I am
 leveraging my decades of experience, which I put into writing in 2014 in
-[Ron's Rules for Tools](Contents/docs/RULES-FOR-TOOLS.md).
-How they turn into the design of each module is in the
+[Ron's Rules for Tools](Contents/docs/RULES-FOR-TOOLS.md). How they turn into the design of each module is in the
 [Albula Module Design Rules](Contents/docs/MODULE-DESIGN-RULES.md).
 
-SlicerAlbula is work in progress, living out the "publish early, publish often" concept. It
-leverages the efforts of other people, including [3D Slicer](https://github.com/Slicer/Slicer#readme),
-[SlicerLive](https://github.com/pieper/SlicerLive#readme) by Steve Pieper and
-[haversack](https://github.com/mhalle/haversack#readme) by Michael Halle.
+It is work in progress, living out the "publish early, publish often" concept. It builds on the work of other people,
+including [3D Slicer](https://github.com/Slicer/Slicer#readme), [SlicerLive](https://github.com/pieper/SlicerLive#readme) by
+Steve Pieper and [haversack](https://github.com/mhalle/haversack#readme) by Michael Halle.
 
 ## What it does today
 
-- A 3D Slicer-style DICOM database browser, with changes to the defaults: derived series are
-  nested under the series they came from, the text shown is the text you need, and there is a
-  reader and writer for a DICOM-compliant round trip of surfaces.
-- Databases made and filled from the app itself: a folder of DICOM files, a disc, or a scene
-  packaged on another Mac (a folder ending in `.albula`) goes in with one step. The databases
-  keep 3D Slicer's layout, so Slicer opens them too.
-- GPU-accelerated versions of more than 70 trained AI segmentation networks, through the
-  haversack platform.
-- 2D viewers of grayscale images with overlays of the segmentations. A 3D viewer with GPU
-  accelerated volume rendering; segmented anatomy is drawn solid straight from the labels, as an
-  atlas illustration or realistic, with no surface extraction. The picture quality is the
-  user's choice and does not change while you look.
-- Custom hierarchical organization of anatomical structures, compliant with
-  [TA2](https://ta2viewer.openanatomy.org/).
-- A crop box with handles in all viewers, aligned to the volume's own axes. The cropped
-  volume goes back into the DICOM database as a derived series, with its provenance recorded.
-- Time series: a gated cardiac CT plays as a beating heart, and its segmentations follow the
-  phases.
-- Diffusion MRI for brain tumor planning, as a separate extension
-  ([albula-diffusion](https://github.com/rkikinis/albula-diffusion)): FA and Color FA, two-tensor
-  tractography on the graphics card, tract names (RapidParc's network on the O'Donnell group's
-  fiber-cluster atlas, named by TractCloud's tract table), and the named tracts near a tumor. Its
-  README has one table of the methods it takes from other people: whose each is, which version,
-  which license, what it was checked against and how closely.
-- Experimental: the 3D view in VITURE XR glasses, in stereo and following the head. VITURE's
-  own software is needed for it and is not included.
+- **Databases of scans.** Folders of DICOM files, discs and exports go into a database made in the application. NRRD and NIfTI files open too.
+- **Segmentation by AI.** TotalSegmentator, MOOSE and others, through haversack, on this computer.
+- **The result, read by anatomy.** Structures are named and grouped by
+  [Terminologia Anatomica](https://ta2viewer.openanatomy.org/), in slices and in 3D, drawn straight from the segmentation without
+  surface extraction.
+- **Volume rendering, window and level.**
+- **Time series.** A gated cardiac CT plays as a beating heart.
+- **Scenes.** A case comes back as it was on the screen, and can be packaged for another computer.
 
-## Installation
+An earlier Albula had more: a segment editor, markups, transforms, a crop box, the comparison of two studies, sample data to
+download, and [diffusion MRI](https://github.com/rkikinis/albula-diffusion). These are being moved to the new, smaller core one by one.
+The earlier one is kept: branch `v1` here, and branch [`albula`](https://github.com/rkikinis/SlicerLive/tree/albula) of rkikinis/SlicerLive.
 
-The application will be distributed as a signed, notarized DMG under Releases: drag it to
-Applications and open it. It needs a Mac with Apple silicon and plenty of memory — a whole-body
-case has peaked at 11.7 GB.
+## Build and start it
 
-AI segmentation runs through haversack. When it is not running, the AI Segmentations module
-starts it with one button; that needs [uv](https://docs.astral.sh/uv/) on the Mac. Diffusion
-tracking also finds the brain with SynthStrip, which needs Apple's Command Line Tools: type
-`xcode-select --install` in Terminal once.
+There is no installer yet. It has been built and used only on Macs with Apple silicon. You need git,
+[Deno](https://deno.land) at exactly the version named in `code/SlicerLive/DENO_VERSION` (the build refuses another), and
+[uv](https://docs.astral.sh/uv/) for the AI segmentation.
 
-**Where the source stands (October 2026):** the application is a branch of Steve Pieper's
-SlicerLive. Its current state is public as a single snapshot commit, branch
-[`albula` of rkikinis/SlicerLive](https://github.com/rkikinis/SlicerLive/tree/albula), updated
-from time to time rather than with every change; the diffusion extension is
-[rkikinis/albula-diffusion](https://github.com/rkikinis/albula-diffusion), and the data model it
-rests on is [SlicerAlbula-core](https://github.com/rkikinis/SlicerAlbula-core).
-`Contents/src/live` (Steve Pieper's gallery, unchanged) is a submodule of this repository. A
-recipe for building the whole application from these repositories has not been tested from
-scratch yet; until it has, the DMG is the way in. The tools are [deno](https://deno.land), at
-exactly the version the source names (the build refuses another), and uv.
+```bash
+git clone https://github.com/rkikinis/SlicerAlbula.git
+```
 
-There is no data in this repository. Albula's Sample Data module downloads public examples
-(3D Slicer's sample data, and a healthy volunteer's brain MRI with diffusion from OpenNeuro),
-and "Get the brain tumor test cases" brings in the
-[OpenNeuro ds001226](https://openneuro.org/datasets/ds001226) brain tumor cases. The CT test
-cases come from the [Imaging Data Commons](https://portal.imaging.datacommons.cancer.gov);
-[`Contents/data/README.md`](Contents/data/README.md) lists them, and `Contents/data/fetch-idc.py`
-downloads them.
+```bash
+git clone --branch albula-v2 https://github.com/rkikinis/SlicerLive.git SlicerAlbula/code/SlicerLive
+```
+
+```bash
+cd SlicerAlbula && deno run -A tools/build.ts --serve
+```
+
+The first start also installs haversack, into this folder. To start without it, add `--no-haversack`. Then, for an icon to
+double-click (Mac), `deno run -A tools/make-app.ts` makes `run/Albula.app`; it stays in this folder.
+
+There are no scans here. [`Contents/data/README.md`](Contents/data/README.md) lists public CT cases from the
+[Imaging Data Commons](https://portal.imaging.datacommons.cancer.gov), and `Contents/data/fetch-idc.py` downloads them. The tests
+that read scans need databases that are not included.
+
+The application's code is one snapshot commit on SlicerLive, brought up to date from time to time rather than with every change.
+The comments in the code and the tools name working documents that are not public.
 
 ## What it is built on
 

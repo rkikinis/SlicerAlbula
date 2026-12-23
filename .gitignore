@@ -1,0 +1,6 @@
+# The application's code (its own repository), and what a build and a run leave behind.
+/code/
+/run/
+/data/
+.DS_Store
+__pycache__/
